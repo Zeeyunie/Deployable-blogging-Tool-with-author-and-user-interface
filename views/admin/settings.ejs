@@ -1,0 +1,25 @@
+<%- include('../partials/header', { title: 'Admin Settings' }) %>
+
+    <h1 class="py-2 h3">Admin Settings</h1>
+    <div class="text-center">
+        <% if (errorMessage) { %>
+            <!-- Check if there is an error message to display. -->
+            <div class="text-danger small py-2">
+                <!-- Error message -->
+                <%= errorMessage %>
+            </div>
+            <% } %>
+    </div>
+    <!-- POST Method to submit data -->
+    <form action="/admin/settings" method="POST">
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <!-- Username input field with current user username as value and validation. -->
+            <input type="text" class="form-control form-control-sm" id="username" name="username"
+                value="<%= admin.username %>" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+
+
+    <%- include('../partials/footer') %>
